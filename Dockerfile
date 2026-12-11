@@ -2,17 +2,18 @@
 # Contains Go programming language and JasperStarter for JasperReports
 # See NOTICES file for third-party software licenses
 
-FROM golang:1.26.10-alpine
+FROM golang:1.26.12-alpine
 
 LABEL maintainer="rich@unlockedlabs.com"
 LABEL org.opencontainers.image.title="Go with JasperStarter"
-LABEL org.opencontainers.image.description="Go 1.26.10 Alpine with JasperStarter 3.6.2 pre-installed"
-LABEL org.opencontainers.image.version="1.26.10-3.6.2"
+LABEL org.opencontainers.image.description="Go 1.26.12 Alpine with JasperStarter 3.6.2 pre-installed"
+LABEL org.opencontainers.image.version="1.26.12-3.6.2"
 LABEL org.opencontainers.image.source="https://github.com/UnlockedLabs/golang-jasper"
 LABEL org.opencontainers.image.licenses="MIT (Dockerfile), BSD-3-Clause (Go), Apache-2.0 (JasperStarter)"
 
-# install Java and dependencies needed for JasperStarter
-RUN apk add --no-cache \
+# install Java and dependencies needed for JasperStarter. The upgrade picks up
+# security fixes to the base image's own packages, such as busybox and openssl.
+RUN apk upgrade --no-cache && apk add --no-cache \
     openjdk17-jre \
     unzip \
     wget \
